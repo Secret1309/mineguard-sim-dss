@@ -12,115 +12,107 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 </head>
 <body>
-  <!-- TOP NAVBAR -->
+  <!-- TOP NAVBAR WITH ALL OFFICIAL LKTI LOGOS -->
   <header class="navbar">
     <div class="nav-left">
       <div class="logo-group">
-        <img src="assets/logo_itb.png" alt="Logo ITB" class="logo-itb" onerror="this.style.display='none'" />
-        <span class="badge-k3">BULAN K3 2027</span>
-        <span class="badge-azam">a-ZAM • ADARO</span>
+        <img src="assets/logo_itb.png" alt="Institut Teknologi Bandung" class="logo-itb" onerror="this.style.display='none'" />
+        <div class="adaro-logo-pill" title="Bulan K3 2027 • K3 Nasional • Kementerian ESDM • a-ZAM • PT Adaro Indonesia">
+          <img src="assets/adaro_logos_strip.png" alt="Logo Resmi Bulan K3 2027, K3 Nasional, ESDM, a-ZAM, PT Adaro Indonesia" />
+        </div>
       </div>
-      <div class="brand-title">MineGuard-<span>SIM</span><sup>™</sup></div>
+      <div class="brand-title" onclick="switchView('home')">MineGuard-<span>SIM</span><sup>™</sup></div>
     </div>
 
-    <nav class="nav-tabs" id="navTabs">
-      <button class="nav-tab active" data-view="home">Beranda</button>
-      <button class="nav-tab" data-view="dss">Command Center IoT</button>
-      <button class="nav-tab" data-view="twin">Digital Twin 3D</button>
-      <button class="nav-tab" data-view="method">Metodologi & Regulasi K3</button>
-      <button class="nav-tab" data-view="team">Tim Pengembang</button>
-    </nav>
-
-    <div class="live-pill" id="globalStatusPill">
-      <span class="pulse-dot"></span>
-      <span id="globalStatusText">AMAN • CHI 21.4</span>
+    <div class="nav-right">
+      <div class="live-pill" id="globalStatusPill">
+        <span class="pulse-dot"></span>
+        <span id="globalStatusText">AMAN • CHI 20.1</span>
+      </div>
     </div>
   </header>
 
-  <!-- VIEW 1: BERANDA -->
+  <!-- SECONDARY NAVIGATION BAR (BioTrap-SIM Style) -->
+  <nav class="subnav" id="navTabs">
+    <button class="subnav-tab active" data-view="home">Beranda</button>
+    <button class="subnav-tab" data-view="dss">Command Center IoT</button>
+    <button class="subnav-tab" data-view="twin">Visualisasi Digital Twin 3D</button>
+    <button class="subnav-tab" data-view="method">Model Prediktif &amp; NAB K3</button>
+    <button class="subnav-tab" data-view="econ">Tekno-Ekonomi &amp; ROI K3</button>
+    <button class="subnav-tab" data-view="team">Profil Tim Pengembang</button>
+  </nav>
+
+  <!-- VIEW 1: BERANDA (BioTrap-SIM Sweeping Ribbon Hero) -->
   <main id="view-home" class="view-section active">
-    <section class="hero-card">
-      <div>
-        <div class="hero-eyebrow">LKTI BULAN K3 2027 PT ADARO INDONESIA • SMART TECHNOLOGY FOR SAFETY</div>
-        <h1 class="hero-title">MineGuard-Node™ &amp; <span>MineGuard-SIM™</span> Decision Support System</h1>
+    <section class="hero-shell">
+      <div class="hero-art-col">
+        <!-- Sweeping BioTrap-SIM Style Geometric Ribbons -->
+        <svg class="hero-art-svg" viewBox="0 0 600 540" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="rib1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8cc63f" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#00a86b" stop-opacity="0.15" />
+            </linearGradient>
+            <linearGradient id="rib2" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#00b4d8" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#0e7c47" stop-opacity="0.1" />
+            </linearGradient>
+          </defs>
+          <path d="M-40,120 C140,40 240,220 420,140 C510,100 560,40 640,70" fill="none" stroke="url(#rib1)" stroke-width="26" stroke-linecap="round" />
+          <path d="M-30,470 C110,270 280,260 470,310 C540,330 590,300 640,250" fill="none" stroke="url(#rib2)" stroke-width="34" stroke-linecap="round" />
+          <circle cx="480" cy="110" r="140" fill="rgba(140,198,63,0.09)" />
+          <circle cx="110" cy="430" r="160" fill="rgba(0,180,216,0.09)" />
+        </svg>
+
+        <div class="hero-art-content">
+          <div class="hero-art-badge">DIGITALIZATION FOR A SAFER FUTURE • a-ZAM</div>
+          <h2 style="font-size:24px;font-weight:800;margin-top:18px;line-height:1.25;">
+            Smart Multi-Hazard Safety Node (3D-Printed) &amp; Predictive K3 Control
+          </h2>
+          <p style="font-size:13.5px;color:#cce6da;margin-top:10px;max-width:460px;">
+            Mengubah pengawasan K3 pertambangan dari <strong>reaktif</strong> menjadi <strong>prediktif</strong> melalui akuisisi sensor LoRa jarak jauh, komputasi <em>Composite Hazard Index</em>, dan peringatan dini <em>Time-to-Threshold</em> sebelum kecelakaan terjadi.
+          </p>
+        </div>
+
+        <div class="hero-mini-cards">
+          <div class="hero-mini-card">
+            <div class="val">6 Parameter</div>
+            <div class="lbl">CH₄, CO, H₂S, O₂, PM₁₀ &amp; WBGT Real-Time</div>
+          </div>
+          <div class="hero-mini-card">
+            <div class="val">LoRa 915 MHz</div>
+            <div class="lbl">Jangkauan 2–5 km Open-Pit tanpa Seluler</div>
+          </div>
+          <div class="hero-mini-card">
+            <div class="val">85×55×28 mm</div>
+            <div class="lbl">Casing 3D-Printed PETG/ABS Modular IP54</div>
+          </div>
+          <div class="hero-mini-card">
+            <div class="val">Hemat 96%</div>
+            <div class="lbl">BOM ±Rp 485 rb vs Detektor Rp 12 jt</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-copy-col">
+        <div class="hero-eyebrow">BULAN K3 2027 | PT ADARO INDONESIA (a-ZAM)</div>
+        <h1 class="hero-title">
+          MineGuard-Node™ &amp; <span>MineGuard-SIM™</span> <span class="accent">Decision Support System</span>
+        </h1>
         <p class="hero-desc">
-          Platform rekayasa keselamatan kerja prediktif yang mengintegrasikan <strong>Smart Multi-Hazard Safety Node berbasis 3D Printing</strong> (CH₄, CO, H₂S, O₂, PM₁₀, WBGT) dengan <strong>Decision Support System (DSS) real-time</strong> berbasis Kepmen ESDM No. 1827/2018 dan Permenaker No. 5/2018 untuk mendukung <em>Adaro Zero Accident Mindset (a-ZAM)</em>.
+          Platform rekayasa keselamatan kerja berbasis <strong>Smart Technology for Safety</strong> yang memadukan perangkat <em>wearable/portable</em> hasil <strong>3D Printing</strong> dengan sistem pendukung keputusan prediktif mengacu pada <strong>Kepmen ESDM No. 1827 K/30/MEM/2018</strong>, <strong>Permenaker No. 5/2018</strong>, dan <strong>NIOSH/OSHA</strong>.
         </p>
-        <div class="hero-actions">
+
+        <div class="hero-cta-row">
           <button class="btn-primary" onclick="switchView('dss')">Mulai Simulasi DSS →</button>
-          <button class="btn-secondary" onclick="switchView('twin')">Lihat Digital Twin 3D</button>
+          <button class="btn-outline" onclick="switchView('econ')">Kalkulator ROI K3</button>
         </div>
-        <div class="hero-stats">
-          <div class="hero-stat-box">
-            <div class="hero-stat-val">6 Parameter</div>
-            <div class="hero-stat-lbl">CH₄, CO, H₂S, O₂, PM₁₀, WBGT</div>
-          </div>
-          <div class="hero-stat-box">
-            <div class="hero-stat-val">&lt; 2 Detik</div>
-            <div class="hero-stat-lbl">Latensi Transmisi LoRa 915 MHz</div>
-          </div>
-          <div class="hero-stat-box">
-            <div class="hero-stat-val">Prediktif</div>
-            <div class="hero-stat-lbl">Estimasi Time-to-NAB / IDLH</div>
-          </div>
-          <div class="hero-stat-box">
-            <div class="hero-stat-val">3D-Printed</div>
-            <div class="hero-stat-lbl">Casing PETG/ABS Modular IP54</div>
-          </div>
-        </div>
-      </div>
 
-      <div class="hero-visual">
-        <div class="hv-header">
-          <span>ARSITEKTUR SISTEM DIGITALIZATION FOR A SAFER FUTURE</span>
-          <span>a-ZAM READY</span>
+        <div class="hero-quick-links">
+          <div class="quick-pill" onclick="switchView('method')">Metodologi &amp; NAB</div>
+          <div class="quick-pill" onclick="switchView('twin')">Digital Twin 3D</div>
+          <div class="quick-pill" onclick="switchView('team')">Profil Pengembang</div>
         </div>
-        <div class="hv-diagram">
-          <div class="hv-step">
-            <div class="hv-num">01</div>
-            <div>
-              <h4>Akuisisi Multi-Hazard (MineGuard-Node™ 3D-Printed)</h4>
-              <p>Node portabel (85×55×28 mm) dengan <em>labyrinth air-intake</em>, sensor gas &amp; debu, kubah LED 360°, serta transmisi LoRa jarak jauh tanpa ketergantungan sinyal seluler.</p>
-            </div>
-          </div>
-          <div class="hv-step">
-            <div class="hv-num">02</div>
-            <div>
-              <h4>Komputasi Prediktif (Composite Hazard Index &amp; TTT)</h4>
-              <p>Menghitung rasio terhadap NAB Permenaker 5/2018 &amp; Kepmen ESDM 1827/2018 serta memproyeksikan <em>Time-to-Threshold</em> dari laju akumulasi gas (dC/dt).</p>
-            </div>
-          </div>
-          <div class="hv-step">
-            <div class="hv-num">03</div>
-            <div>
-              <h4>Keputusan K3 Otomatis &amp; Eskalasi Control Room</h4>
-              <p>Menghasilkan instruksi ventilasi, siklus kerja-istirahat WBGT, rekomendasi APD (N95/ABEK/SCBA), hingga sinyal evakuasi dini sebelum kecelakaan terjadi.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="feature-grid">
-      <div class="feature-card" onclick="switchView('dss')">
-        <div class="feature-tag">Simulasi Interaktif</div>
-        <h3>Command Center IoT</h3>
-        <p>Uji 4 skenario lokasi tambang, atur sensor real-time, dan amati prediksi kurva bahaya 60 menit ke depan.</p>
-      </div>
-      <div class="feature-card" onclick="switchView('twin')">
-        <div class="feature-tag">Prototipe Fisik 3D</div>
-        <h3>Digital Twin 3D Node</h3>
-        <p>Inspeksi model 3D interaktif MineGuard-Node™, mode <em>exploded view</em>, dan sinkronisasi warna LED beacon.</p>
-      </div>
-      <div class="feature-card" onclick="switchView('method')">
-        <div class="feature-tag">Validasi Ilmiah &amp; Hukum</div>
-        <h3>Regulasi K3 &amp; Rumus</h3>
-        <p>Tabel NAB resmi Kepmen ESDM 1827/2018, Permenaker 5/2018, NIOSH/ACGIH, serta formulasi matematis DSS.</p>
-      </div>
-      <div class="feature-card" onclick="switchView('team')">
-        <div class="feature-tag">Profil Inovator</div>
-        <h3>Tim Pengembang</h3>
-        <p>Informasi tim multidisiplin Institut Teknologi Bandung untuk LKTI Bulan K3 2027 PT Adaro Indonesia.</p>
       </div>
     </section>
   </main>
@@ -128,11 +120,11 @@
   <!-- VIEW 2: COMMAND CENTER IOT & DSS -->
   <section id="view-dss" class="view-section">
     <div class="dss-layout">
-      <!-- LEFT SIDEBAR CONTROLS -->
+      <!-- SIDEBAR PARAMETER -->
       <aside class="sidebar-card">
         <div class="sidebar-title">
-          <span>Parameter Sensor &amp; Lokasi</span>
-          <span style="font-size:10.5px;color:var(--adaro-teal);">LIVE SIM</span>
+          <span>Parameter Operasional &amp; Area</span>
+          <span style="font-size:10px;color:var(--adaro-teal);">LIVE SIM</span>
         </div>
 
         <div class="preset-grid" id="presetGrid">
@@ -157,63 +149,63 @@
         <div class="slider-group">
           <div class="slider-header">
             <span class="slider-label">Metana (CH₄)</span>
-            <span class="slider-val" id="val-ch4">4.0 % LEL</span>
+            <span class="slider-val" id="val-ch4">2.0 % LEL</span>
           </div>
-          <input type="range" id="sl-ch4" min="0" max="50" step="0.5" value="4" />
+          <input type="range" id="sl-ch4" min="0" max="50" step="0.5" value="2" />
           <div class="slider-sub"><span>0% LEL</span><span>Waspada: 10% | Evakuasi: 20%</span></div>
         </div>
 
         <div class="slider-group">
           <div class="slider-header">
             <span class="slider-label">Karbon Monoksida (CO)</span>
-            <span class="slider-val" id="val-co">12 ppm</span>
+            <span class="slider-val" id="val-co">9 ppm</span>
           </div>
-          <input type="range" id="sl-co" min="0" max="150" step="1" value="12" />
+          <input type="range" id="sl-co" min="0" max="150" step="1" value="9" />
           <div class="slider-sub"><span>0 ppm</span><span>NAB TWA: 25 | STEL: 100 ppm</span></div>
         </div>
 
         <div class="slider-group">
           <div class="slider-header">
             <span class="slider-label">Hidrogen Sulfida (H₂S)</span>
-            <span class="slider-val" id="val-h2s">0.4 ppm</span>
+            <span class="slider-val" id="val-h2s">0.2 ppm</span>
           </div>
-          <input type="range" id="sl-h2s" min="0" max="30" step="0.2" value="0.4" />
+          <input type="range" id="sl-h2s" min="0" max="30" step="0.2" value="0.2" />
           <div class="slider-sub"><span>0 ppm</span><span>NAB: 1 | STEL: 5 | Kritis: ≥10</span></div>
         </div>
 
         <div class="slider-group">
           <div class="slider-header">
             <span class="slider-label">Oksigen (O₂)</span>
-            <span class="slider-val" id="val-o2">20.8 % vol</span>
+            <span class="slider-val" id="val-o2">20.9 % vol</span>
           </div>
-          <input type="range" id="sl-o2" min="16.0" max="23.5" step="0.1" value="20.8" />
+          <input type="range" id="sl-o2" min="16.0" max="23.5" step="0.1" value="20.9" />
           <div class="slider-sub"><span>16.0%</span><span>Aman: 19.5 – 23.5 % vol</span></div>
         </div>
 
         <div class="slider-group">
           <div class="slider-header">
             <span class="slider-label">Debu Respirabel (PM₁₀)</span>
-            <span class="slider-val" id="val-pm10">2.2 mg/m³</span>
+            <span class="slider-val" id="val-pm10">2.4 mg/m³</span>
           </div>
-          <input type="range" id="sl-pm10" min="0" max="12" step="0.1" value="2.2" />
+          <input type="range" id="sl-pm10" min="0" max="12" step="0.1" value="2.4" />
           <div class="slider-sub"><span>0 mg/m³</span><span>NAB Respirabel: 3.0 mg/m³</span></div>
         </div>
 
         <div class="slider-group">
           <div class="slider-header">
             <span class="slider-label">Iklim Kerja (WBGT)</span>
-            <span class="slider-val" id="val-wbgt">27.2 °C</span>
+            <span class="slider-val" id="val-wbgt">27.6 °C</span>
           </div>
-          <input type="range" id="sl-wbgt" min="24.0" max="35.0" step="0.1" value="27.2" />
+          <input type="range" id="sl-wbgt" min="24.0" max="35.0" step="0.1" value="27.6" />
           <div class="slider-sub"><span>24°C</span><span>NAB Kerja Sedang: 28.0 °C</span></div>
         </div>
 
         <div class="slider-group">
           <div class="slider-header">
-            <span class="slider-label">Laju Kenaikan Gas (Tren dC/dt)</span>
-            <span class="slider-val" id="val-rate">0.3× (Stabil)</span>
+            <span class="slider-label">Laju Kenaikan Gas (dC/dt)</span>
+            <span class="slider-val" id="val-rate">0.2× (Stabil)</span>
           </div>
-          <input type="range" id="sl-rate" min="0" max="3.0" step="0.1" value="0.3" />
+          <input type="range" id="sl-rate" min="0" max="3.0" step="0.1" value="0.2" />
           <div class="slider-sub"><span>0× Stabil</span><span>3× Kebocoran Cepat</span></div>
         </div>
 
@@ -238,76 +230,103 @@
 
         <div class="advisor-box" id="advisorBox">
           <h4 id="advisorTitle">STATUS AMAN — OPERASI NORMAL</h4>
-          <p id="advisorText">Seluruh parameter gas, debu, dan iklim kerja berada di bawah Nilai Ambang Batas Permenaker 5/2018 &amp; Kepmen ESDM 1827/2018.</p>
+          <p id="advisorText">Seluruh parameter gas, debu, dan iklim kerja berada di bawah Nilai Ambang Batas.</p>
         </div>
       </aside>
 
-      <!-- RIGHT MAIN DASHBOARD -->
+      <!-- MAIN DASHBOARD -->
       <div class="dss-main">
-        <!-- 4 KPI CARDS -->
         <div class="kpi-grid">
           <div class="kpi-card" id="kpiCardChi">
             <div class="kpi-label">Composite Hazard Index (CHI)</div>
-            <div class="kpi-value" id="kpiChiVal">21.4</div>
-            <div class="kpi-sub" id="kpiChiSub">LEVEL 1 — AMAN (0–39)</div>
+            <div class="kpi-value" id="kpiChiVal">20.1</div>
+            <div class="kpi-sub" id="kpiChiSub">LEVEL 1 — AMAN</div>
           </div>
           <div class="kpi-card teal" id="kpiCardTtt">
             <div class="kpi-label">Estimasi Time-to-Threshold</div>
             <div class="kpi-value" id="kpiTttVal">&gt; 60 mnt</div>
-            <div class="kpi-sub" id="kpiTttSub">Tidak ada ancaman ambang dalam 1 jam</div>
+            <div class="kpi-sub" id="kpiTttSub">Stabil • Aman 1 jam ke depan</div>
           </div>
           <div class="kpi-card" id="kpiCardComp">
             <div class="kpi-label">Kepatuhan Regulasi K3</div>
             <div class="kpi-value" id="kpiCompVal">6 / 6</div>
-            <div class="kpi-sub" id="kpiCompSub">Memenuhi Kepmen ESDM 1827 &amp; Permenaker 5</div>
+            <div class="kpi-sub" id="kpiCompSub">Kepmen ESDM 1827 &amp; Permenaker 5</div>
           </div>
           <div class="kpi-card" id="kpiCardBeacon">
-            <div class="kpi-label">Status Beacon &amp; Siklus WBGT</div>
-            <div class="kpi-value" id="kpiBeaconVal" style="font-size:21px;">LED HIJAU</div>
-            <div class="kpi-sub" id="kpiBeaconSub">Kerja 100% • APD Standar Tambang</div>
+            <div class="kpi-label">Status Beacon &amp; Rotasi WBGT</div>
+            <div class="kpi-value" id="kpiBeaconVal" style="font-size:20px;">LED HIJAU</div>
+            <div class="kpi-sub" id="kpiBeaconSub">Kerja 100% (Aman)</div>
           </div>
         </div>
 
-        <!-- 2 CHARTS -->
         <div class="charts-grid">
           <div class="panel-card">
             <div class="panel-header">
-              <div class="panel-title">Proyeksi Akumulasi Bahaya &amp; Time-to-Threshold (60 Menit)</div>
-              <span class="panel-badge">Model Prediktif dC/dt</span>
+              <div class="panel-title">1. Proyeksi Akumulasi Gas &amp; Kurva Time-to-Threshold (60 Mnt)</div>
+              <span class="panel-badge">Prediktif dC/dt</span>
             </div>
-            <div class="chart-wrap">
-              <canvas id="trendChart"></canvas>
-            </div>
+            <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
           </div>
 
           <div class="panel-card">
             <div class="panel-header">
-              <div class="panel-title">Profil Multi-Hazard Terhadap Nilai Ambang Batas (% NAB)</div>
-              <span class="panel-badge">Permenaker 5/2018 &amp; ESDM 1827</span>
+              <div class="panel-title">2. Profil Multi-Hazard Terhadap Nilai Ambang Batas (% NAB)</div>
+              <span class="panel-badge">Permenaker 5 &amp; ESDM 1827</span>
             </div>
-            <div class="chart-wrap">
-              <canvas id="nabChart"></canvas>
-            </div>
+            <div class="chart-wrap"><canvas id="nabChart"></canvas></div>
           </div>
         </div>
 
-        <!-- HIRADC & A-ZAM DECISION MATRIX -->
+        <!-- SECTION 3: MODULAR NODE DIGITAL TWIN STRIP + HIRADC MATRIX -->
         <div class="panel-card">
           <div class="panel-header">
-            <div class="panel-title">Matriks Rekomendasi Keputusan K3 Otomatis (HIRADC &amp; Protokol a-ZAM)</div>
+            <div class="panel-title">3. Digital Twin Jaringan Node Modular &amp; Matriks Keputusan a-ZAM (Operasi Kontinu 24/7)</div>
             <span class="panel-badge" id="matrixBadge">Prioritas: Pemantauan Rutin</span>
           </div>
+
+          <div class="node-strip">
+            <div class="node-box" id="nodeBoxA">
+              <div class="node-box-head">
+                <span>NODE A — ZONA AKTIF (WEARABLE)</span>
+                <span class="node-pill" id="nodePillA">ONLINE</span>
+              </div>
+              <div class="node-metrics">
+                <div>CH₄ / H₂S<strong id="nodeAMetric1">2.0% / 0.2 ppm</strong></div>
+                <div>Baterai Li-Po<strong>91% (14 jam)</strong></div>
+              </div>
+            </div>
+
+            <div class="node-box router">
+              <div class="node-box-head" style="justify-content:center;gap:6px;">
+                <span>LORA 915 MHz AUTO-ALERT GATEWAY</span>
+              </div>
+              <div style="font-size:12px;font-weight:800;color:var(--adaro-teal);" id="routerStatusText">TELEMETRY SYNC • LATENSI 1.4 DTK</div>
+              <div style="font-size:10.5px;color:var(--text-muted);margin-top:3px;">Terhubung ke Safety Control Room PT Adaro</div>
+            </div>
+
+            <div class="node-box" id="nodeBoxB">
+              <div class="node-box-head">
+                <span>NODE B — AREA TERBATAS (FIXED)</span>
+                <span class="node-pill" id="nodePillB">STANDBY</span>
+              </div>
+              <div class="node-metrics">
+                <div>O₂ / PM₁₀<strong id="nodeBMetric1">20.9% / 2.4 mg/m³</strong></div>
+                <div>Iklim WBGT<strong id="nodeBMetric2">27.6 °C</strong></div>
+              </div>
+            </div>
+          </div>
+
           <div class="matrix-grid">
             <div class="matrix-col">
-              <h4>1. Rekayasa Teknik &amp; Ventilasi</h4>
+              <h4>Rekayasa Teknik &amp; Ventilasi</h4>
               <ul class="matrix-list" id="listEngineering"></ul>
             </div>
             <div class="matrix-col">
-              <h4>2. Kontrol Administratif &amp; Rotasi WBGT</h4>
+              <h4>Kontrol Administratif &amp; Rotasi WBGT</h4>
               <ul class="matrix-list" id="listAdmin"></ul>
             </div>
             <div class="matrix-col">
-              <h4>3. APD Wajib &amp; Eskalasi Darurat</h4>
+              <h4>APD Wajib &amp; Eskalasi Darurat</h4>
               <ul class="matrix-list" id="listPpe"></ul>
             </div>
           </div>
@@ -316,55 +335,48 @@
     </div>
   </section>
 
-  <!-- VIEW 3: DIGITAL TWIN 3D -->
+  <!-- VIEW 3: DIGITAL TWIN 3D (BioTrap-SIM Dark Navy + Glass HUDs) -->
   <section id="view-twin" class="view-section">
-    <div class="twin-layout">
-      <div class="twin-viewport-card">
-        <div class="twin-toolbar">
-          <div>
-            <div style="font-size:15px;font-weight:800;">Digital Twin 3D — MineGuard-Node™ (3D-Printed Unit)</div>
-            <div style="font-size:11.5px;color:#9cd1ba;">Casing Modular PETG/ABS 85×55×28 mm • Sensor Array + ESP32/LoRa + LED Beacon 360°</div>
-          </div>
-          <div class="twin-btn-group">
-            <button class="twin-btn active" id="btnAssembled">Assembled</button>
-            <button class="twin-btn" id="btnExploded">Exploded View</button>
-            <button class="twin-btn active" id="btnRotate">Auto-Rotate</button>
-            <button class="twin-btn" id="btnBeaconSync">Beacon: Sync DSS</button>
-          </div>
+    <div class="twin-stage">
+      <div class="twin-toolbar">
+        <div>
+          <div style="font-size:15.5px;font-weight:800;">Visualisasi Digital Twin 3D — MineGuard-Node™ (3D-Printed Hardware)</div>
+          <div style="font-size:11.5px;color:#9cd1ba;">Casing PETG/ABS Modular 85×55×28 mm • Labyrinth Air-Intake • ESP32 + LoRa SX1278 • LED Beacon 360°</div>
         </div>
-        <div id="twinCanvasWrap">
-          <div class="twin-hint">Geser (drag) untuk memutar 3D • Scroll untuk zoom • Warna kubah LED tersinkron otomatis dengan status DSS</div>
+        <div class="twin-btn-group">
+          <button class="twin-btn active" id="btnAssembled">Assembled</button>
+          <button class="twin-btn" id="btnExploded">Exploded View</button>
+          <button class="twin-btn active" id="btnRotate">Auto-Rotate</button>
+          <button class="twin-btn" id="btnBeaconSync">Beacon: Sync DSS</button>
         </div>
       </div>
 
-      <div class="panel-card">
-        <div class="panel-header">
-          <div class="panel-title">Spesifikasi Desain 3D Printing &amp; BOM Prototipe</div>
-          <span class="panel-badge">Siap Cetak FDM</span>
-        </div>
-        <table class="spec-table">
-          <thead>
-            <tr>
-              <th>Komponen / Parameter</th>
-              <th>Spesifikasi Teknis</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Dimensi Unit</strong></td><td>85 × 55 × 28 mm (ergonomis, klip rompi/helm &amp; magnet)</td></tr>
-            <tr><td><strong>Material 3D Print</strong></td><td>PETG / ABS Industrial (tahan panas &amp; benturan, infill 35%, layer 0,2 mm)</td></tr>
-            <tr><td><strong>Proteksi Mekanik</strong></td><td><em>Labyrinth Air-Intake</em> anti-percikan + alur <em>gasket</em> silikon (konsep IP54)</td></tr>
-            <tr><td><strong>Mikrokontroler &amp; IoT</strong></td><td>ESP32 + Transceiver LoRa SX1278 (915 MHz, jangkauan 2–5 km open-pit)</td></tr>
-            <tr><td><strong>Array Sensor K3</strong></td><td>CH₄ (MQ-4/IR), CO (MQ-7/EC), H₂S (MQ-136/EC), O₂, PM₁₀, BME280/WBGT</td></tr>
-            <tr><td><strong>Indikator Lokal</strong></td><td>Kubah LED RGB 360° (Hijau/Kuning/Merah), Buzzer 95 dB, Tombol Darurat SOS</td></tr>
-            <tr><td><strong>Catu Daya</strong></td><td>Baterai Li-Po 3.7 V 2500 mAh (operasi 12–16 jam / 1 shift tambang)</td></tr>
-            <tr><td><strong>Estimasi Biaya BOM</strong></td><td><strong>± Rp 485.000 / unit</strong> (jauh lebih ekonomis vs multi-gas detector komersial Rp 8–15 jt)</td></tr>
-          </tbody>
-        </table>
+      <div class="twin-canvas-container">
+        <div id="twinCanvasWrap"></div>
 
-        <div class="advisor-box" style="margin-top:16px;">
-          <h4>Keunggulan untuk Lampiran LKTI</h4>
-          <p>Desain <em>exploded view</em> ini menunjukkan bagaimana setiap sub-modul (kubah LED, cangkang atas, PCB ESP32+LoRa, ruang sensor terlindungi, baterai Li-Po, dan klip rompi) dapat dicetak 3D secara modular sehingga mudah dirawat dan diskalakan di area tambang PT Adaro.</p>
+        <!-- Floating Glass HUD Left -->
+        <div class="twin-hud-left">
+          <div class="twin-hud-title">Live Sensor Telemetry</div>
+          <div class="hud-row"><span>Composite Hazard (CHI)</span><strong id="hudChi">20.1</strong></div>
+          <div class="hud-row"><span>Metana (CH₄)</span><strong id="hudCh4">2.0 % LEL</strong></div>
+          <div class="hud-row"><span>Hidrogen Sulfida (H₂S)</span><strong id="hudH2s">0.2 ppm</strong></div>
+          <div class="hud-row"><span>Karbon Monoksida (CO)</span><strong id="hudCo">9 ppm</strong></div>
+          <div class="hud-row"><span>Oksigen (O₂)</span><strong id="hudO2">20.9 % vol</strong></div>
+          <div class="hud-row"><span>Debu PM₁₀ / WBGT</span><strong id="hudPmWbgt">2.4 / 27.6°C</strong></div>
         </div>
+
+        <!-- Floating Glass HUD Right -->
+        <div class="twin-hud-right">
+          <div class="twin-hud-title">Spesifikasi 3D Printing &amp; BOM</div>
+          <div class="hud-row"><span>Dimensi Casing</span><strong>85 × 55 × 28 mm</strong></div>
+          <div class="hud-row"><span>Filamen FDM</span><strong>PETG / ABS (35% infill)</strong></div>
+          <div class="hud-row"><span>Proteksi</span><strong>Labyrinth + Gasket IP54</strong></div>
+          <div class="hud-row"><span>Konektivitas</span><strong>LoRa 915 MHz (2–5 km)</strong></div>
+          <div class="hud-row"><span>Baterai</span><strong>Li-Po 2500 mAh (14 jam)</strong></div>
+          <div class="hud-row"><span>Estimasi BOM</span><strong style="color:#a4eb52;">Rp 485.000 / unit</strong></div>
+        </div>
+
+        <div class="twin-hint">Geser (drag) untuk memutar 3D • Scroll untuk zoom • Klik "Exploded View" untuk melihat susunan komponen internal</div>
       </div>
     </div>
   </section>
@@ -378,13 +390,11 @@
           <span class="panel-badge">Pembobotan Risiko Fatalitas</span>
         </div>
         <p style="font-size:13px;color:var(--text-muted);">
-          Setiap parameter sensor dinormalisasi terhadap Nilai Ambang Batas (NAB) resmi menjadi Rasio Bahaya <em>R<sub>i</sub></em>, lalu diagregasi menjadi skor <strong>CHI (0–100)</strong> dengan bobot prioritas fatalitas akut (gas mudah meledak &amp; beracun mendapat bobot lebih tinggi):
+          Setiap parameter sensor dinormalisasi terhadap NAB resmi menjadi Rasio Bahaya <em>R<sub>i</sub></em>, lalu diagregasi menjadi skor <strong>CHI (0–100)</strong> dengan bobot fatalitas akut:
         </p>
-        <div class="formula-box">
-          CHI = min(100,  0.24·R_CH4 + 0.22·R_H2S + 0.18·R_CO + 0.16·R_O2 + 0.10·R_PM10 + 0.10·R_WBGT) × 100
-        </div>
+        <div class="formula-box">CHI = min(100, (0.24·R_CH4 + 0.22·R_H2S + 0.18·R_CO + 0.16·R_O2 + 0.10·R_PM10 + 0.10·R_WBGT) × 55)</div>
         <p style="font-size:12.5px;color:var(--text-muted);">
-          <strong>Aturan Override Fatalitas:</strong> Jika salah satu parameter kritis menembus batas evakuasi akut (CH₄ ≥ 20% LEL, H₂S ≥ 10 ppm, CO ≥ 100 ppm, atau O₂ &lt; 19.5%), sistem otomatis mengunci status ke <strong>LEVEL 3 — BAHAYA / EVAKUASI</strong> meskipun parameter lain aman.
+          <strong>Override Fatalitas Akut:</strong> Jika CH₄ ≥ 20% LEL, H₂S ≥ 10 ppm, CO ≥ 100 ppm, atau O₂ &lt; 19,5%, sistem otomatis mengunci status ke <strong>LEVEL 3 — EVAKUASI</strong>.
         </p>
       </div>
 
@@ -394,13 +404,11 @@
           <span class="panel-badge">Early Warning Prediktif</span>
         </div>
         <p style="font-size:13px;color:var(--text-muted);">
-          Berdasarkan tren laju kenaikan konsentrasi gas secara real-time (<em>dC/dt</em>) dan faktor efektivitas ventilasi area (<em>k<sub>vent</sub></em>), DSS menghitung estimasi waktu tersisa sebelum menembus batas evakuasi <em>C<sub>crit</sub></em>:
+          Berdasarkan tren kenaikan konsentrasi gas (<em>dC/dt</em>) dan faktor ventilasi area (<em>k<sub>vent</sub></em>), DSS menghitung estimasi waktu tersisa sebelum menembus batas evakuasi <em>C<sub>crit</sub></em>:
         </p>
-        <div class="formula-box">
-          t_crit (menit) = max(0,  (C_crit − C_now) / ( (dC/dt)_eff · k_vent ))
-        </div>
+        <div class="formula-box">t_crit (menit) = max(0, (C_crit − C_now) / ((dC/dt)_eff · k_vent))</div>
         <p style="font-size:12.5px;color:var(--text-muted);">
-          Pendekatan ini mengubah paradigma K3 dari <strong>reaktif</strong> menjadi <strong>prediktif</strong>: pekerja dan pengawas K3 menerima peringatan 10–30 menit sebelum atmosfer mencapai kondisi berbahaya (IDLH/LEL).
+          Memberikan jendela peringatan dini 10–30 menit bagi pekerja dan <em>Safety Control Room</em> sebelum atmosfer mencapai batas berbahaya.
         </p>
       </div>
     </div>
@@ -415,66 +423,96 @@
           <tr>
             <th>Parameter Bahaya</th>
             <th>Batas Aman / NAB (TWA 8 Jam)</th>
-            <th>Batas Waspada / STEL (15 Mnt)</th>
+            <th>Batas Waspada / STEL</th>
             <th>Batas Evakuasi / Kritis</th>
             <th>Sumber Regulasi Resmi</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td><strong>Metana (CH₄)</strong></td>
-            <td>&lt; 10% LEL (&lt; 0,5% vol)</td>
-            <td>10% LEL (0,5% vol)</td>
-            <td>≥ 20% LEL (1,0% vol)</td>
-            <td>Kepmen ESDM No. 1827 K/30/MEM/2018 &amp; OSHA</td>
-          </tr>
-          <tr>
-            <td><strong>Karbon Monoksida (CO)</strong></td>
-            <td>25 ppm</td>
-            <td>50–100 ppm</td>
-            <td>≥ 100 ppm (IDLH: 1200 ppm)</td>
-            <td>Permenaker No. 5/2018 &amp; NIOSH Pocket Guide</td>
-          </tr>
-          <tr>
-            <td><strong>Hidrogen Sulfida (H₂S)</strong></td>
-            <td>1 ppm</td>
-            <td>5 ppm</td>
-            <td>≥ 10 ppm (IDLH: 100 ppm)</td>
-            <td>Permenaker No. 5/2018 &amp; ACGIH TLV</td>
-          </tr>
-          <tr>
-            <td><strong>Oksigen (O₂)</strong></td>
-            <td>19,5 – 23,5 % vol</td>
-            <td>19,5 – 20,0 % vol</td>
-            <td>&lt; 19,5 % vol (Defisiensi)</td>
-            <td>Kepmen ESDM No. 1827/2018 &amp; OSHA 1910.146</td>
-          </tr>
-          <tr>
-            <td><strong>Debu Respirabel (PM₁₀)</strong></td>
-            <td>3,0 mg/m³</td>
-            <td>3,0 – 6,0 mg/m³</td>
-            <td>&gt; 6,0 mg/m³ (Inhalabel &gt;10)</td>
-            <td>Permenaker No. 5 Tahun 2018 (Lampiran NAB)</td>
-          </tr>
-          <tr>
-            <td><strong>Iklim Kerja (WBGT — Sedang)</strong></td>
-            <td>≤ 28,0 °C (Kerja 75–100%)</td>
-            <td>28,1 – 30,5 °C (Rotasi 50/50)</td>
-            <td>&gt; 31,5 °C (Rotasi 25/75 / Stop)</td>
-            <td>Permenaker No. 5 Tahun 2018 (Tabel NAB Iklim Kerja)</td>
-          </tr>
+          <tr><td><strong>Metana (CH₄)</strong></td><td>&lt; 10% LEL</td><td>10% LEL (0,5% vol)</td><td>≥ 20% LEL (1,0% vol)</td><td>Kepmen ESDM No. 1827 K/30/MEM/2018</td></tr>
+          <tr><td><strong>Karbon Monoksida (CO)</strong></td><td>25 ppm</td><td>50 – 99 ppm</td><td>≥ 100 ppm (IDLH 1200)</td><td>Permenaker No. 5/2018 &amp; NIOSH</td></tr>
+          <tr><td><strong>Hidrogen Sulfida (H₂S)</strong></td><td>1 ppm</td><td>5 ppm (STEL 15 mnt)</td><td>≥ 10 ppm (IDLH 100)</td><td>Permenaker No. 5/2018 &amp; ACGIH</td></tr>
+          <tr><td><strong>Oksigen (O₂)</strong></td><td>19,5 – 23,5 % vol</td><td>19,5 – 20,0 % vol</td><td>&lt; 19,5 % vol</td><td>Kepmen ESDM 1827/2018 &amp; OSHA 1910.146</td></tr>
+          <tr><td><strong>Debu Respirabel (PM₁₀)</strong></td><td>3,0 mg/m³</td><td>3,1 – 6,0 mg/m³</td><td>&gt; 6,0 mg/m³</td><td>Permenaker No. 5 Tahun 2018</td></tr>
+          <tr><td><strong>Iklim Kerja (WBGT Sedang)</strong></td><td>≤ 28,0 °C (Kerja 100%)</td><td>28,1 – 30,5 °C (50/50)</td><td>&gt; 31,5 °C (25/75 / Stop)</td><td>Permenaker No. 5 Tahun 2018</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <!-- VIEW 5: TIM PENGEMBANG -->
+  <!-- VIEW 5: TEKNO-EKONOMI & ROI K3 -->
+  <section id="view-econ" class="view-section">
+    <div class="kpi-grid" style="margin-bottom:16px;">
+      <div class="kpi-card">
+        <div class="kpi-label">Biaya Unit MineGuard-Node™</div>
+        <div class="kpi-value">Rp 485 rb</div>
+        <div class="kpi-sub">3D-Printed PETG + ESP32/LoRa + Sensor</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label">Detektor Multi-Gas Komersial</div>
+        <div class="kpi-value">Rp 12,0 jt</div>
+        <div class="kpi-sub" style="color:var(--text-muted);">Rata-rata pasar industri tambang</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Penghematan CAPEX (100 Unit)</div>
+        <div class="kpi-value" id="econSaveVal">Rp 1,15 M</div>
+        <div class="kpi-sub">Efisiensi biaya pengadaan 96,0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Payback &amp; Dampak a-ZAM</div>
+        <div class="kpi-value">&lt; 3 Bulan</div>
+        <div class="kpi-sub">Mencegah 1 insiden LTI / downtime tambang</div>
+      </div>
+    </div>
+
+    <div class="method-grid">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">Simulasi Skala Implementasi Area Tambang</div>
+          <span class="panel-badge" id="fleetLabel">Skala: 100 Unit Node</span>
+        </div>
+        <div class="slider-group" style="margin-top:8px;">
+          <div class="slider-header">
+            <span class="slider-label">Jumlah Pekerja / Titik Pemantauan (Unit Node)</span>
+            <span class="slider-val" id="val-fleet">100 Unit</span>
+          </div>
+          <input type="range" id="sl-fleet" min="10" max="500" step="10" value="100" />
+          <div class="slider-sub"><span>10 Unit (Pilot)</span><span>500 Unit (Site-Wide Adaro)</span></div>
+        </div>
+        <div class="chart-wrap" style="height:240px;margin-top:12px;">
+          <canvas id="econChart"></canvas>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">Rincian Estimasi BOM Prototipe MineGuard-Node™</div>
+          <span class="panel-badge">Per 1 Unit Prototipe</span>
+        </div>
+        <table class="reg-table">
+          <thead>
+            <tr><th>Komponen</th><th>Spesifikasi</th><th>Estimasi Biaya</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Casing 3D Printing</td><td>Filamen PETG/ABS Industrial + Gasket</td><td>Rp 45.000</td></tr>
+            <tr><td>Mikrokontroler &amp; LoRa</td><td>ESP32 + Modul LoRa SX1278 915 MHz</td><td>Rp 135.000</td></tr>
+            <tr><td>Sensor Gas &amp; Lingkungan</td><td>CH₄, CO, H₂S, PM₁₀, BME280/WBGT</td><td>Rp 195.000</td></tr>
+            <tr><td>Daya &amp; Indikator K3</td><td>Li-Po 2500 mAh, OLED, LED 360°, Buzzer</td><td>Rp 80.000</td></tr>
+            <tr><td>Aksesori Mekanik</td><td>Klip Rompi K3, Magnet Neodymium, PCB</td><td>Rp 30.000</td></tr>
+            <tr><td><strong>Total BOM per Unit</strong></td><td><strong>Siap Integrasi MineGuard-SIM™ DSS</strong></td><td><strong>Rp 485.000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 6: TIM PENGEMBANG -->
   <section id="view-team" class="view-section">
     <div class="team-header">
-      <div class="hero-eyebrow" style="margin-bottom:8px;">LKTI BULAN K3 2027 • PT ADARO INDONESIA • KATEGORI UMUM</div>
+      <div class="hero-eyebrow" style="margin:0 auto 10px;">LKTI BULAN K3 2027 • PT ADARO INDONESIA • KATEGORI UMUM</div>
       <h2>Tim Pengembang MineGuard-SIM™</h2>
-      <p style="color:var(--text-muted);max-width:640px;margin:0 auto;font-size:14px;">
-        Inovasi teknologi keselamatan kerja prediktif berbasis 3D Printing dan Decision Support System untuk mewujudkan budaya K3 unggul dan <em>Zero Accident Mindset (a-ZAM)</em>.
+      <p style="color:var(--text-muted);max-width:640px;margin:0 auto;font-size:13.8px;">
+        Kolaborasi rekayasa keselamatan kerja berbasis 3D Printing dan Decision Support System untuk mendukung <em>Adaro Zero Accident Mindset (a-ZAM)</em>.
       </p>
     </div>
 
@@ -485,7 +523,7 @@
         <div class="team-name">Muhammad Ilham Saripul Milah</div>
         <div class="team-affil">Teknik Metalurgi — FTTM, Institut Teknologi Bandung</div>
         <p class="team-bio">
-          Bertanggung jawab atas perancangan arsitektur sistem proteksi multi-hazard, pemodelan analitik K3 berbasis regulasi Kepmen ESDM 1827/2018 &amp; Permenaker 5/2018, desain 3D printing MineGuard-Node™, serta pengembangan prototipe MineGuard-SIM™ DSS.
+          Bertanggung jawab atas perancangan arsitektur sistem proteksi multi-hazard, pemodelan analitik K3 berbasis Kepmen ESDM 1827/2018 &amp; Permenaker 5/2018, desain 3D printing MineGuard-Node™, serta pengembangan prototipe MineGuard-SIM™ DSS.
         </p>
       </div>
 

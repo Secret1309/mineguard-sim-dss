@@ -1,9 +1,9 @@
 // MineGuard-SIM™ Predictive K3 Decision Support System
 const PRESETS = {
-  pit:      { ch4: 2.0,  co: 9,   h2s: 0.2, o2: 20.9, pm10: 2.4, wbgt: 27.6, rate: 0.2, workload: 'moderate', vent: 'active' },
-  crusher:  { ch4: 9.5,  co: 28,  h2s: 1.2, o2: 20.4, pm10: 5.2, wbgt: 29.1, rate: 0.9, workload: 'moderate', vent: 'limited' },
+  pit:      { ch4: 2.0,  co: 9,   h2s: 0.2,  o2: 20.9, pm10: 2.4, wbgt: 27.6, rate: 0.2, workload: 'moderate', vent: 'active' },
+  crusher:  { ch4: 9.5,  co: 28,  h2s: 1.2,  o2: 20.4, pm10: 5.2, wbgt: 29.1, rate: 0.9, workload: 'moderate', vent: 'limited' },
   confined: { ch4: 18.5, co: 62,  h2s: 11.4, o2: 18.9, pm10: 3.1, wbgt: 30.2, rate: 2.2, workload: 'heavy',    vent: 'none' },
-  workshop: { ch4: 11.0, co: 42,  h2s: 0.8, o2: 20.3, pm10: 1.9, wbgt: 28.4, rate: 1.1, workload: 'moderate', vent: 'limited' }
+  workshop: { ch4: 11.0, co: 42,  h2s: 0.8,  o2: 20.3, pm10: 1.9, wbgt: 28.4, rate: 1.1, workload: 'moderate', vent: 'limited' }
 };
 
 const WORKLOAD_NAB = { light: 30.0, moderate: 28.0, heavy: 26.5 };
@@ -11,12 +11,13 @@ const VENT_FACTOR = { active: 0.55, limited: 1.0, none: 1.65 };
 
 let trendChart = null;
 let nabChart = null;
+let econChart = null;
 
 function switchView(viewId) {
   document.querySelectorAll('.view-section').forEach((s) => s.classList.remove('active'));
-  document.querySelectorAll('.nav-tab').forEach((b) => b.classList.remove('active'));
+  document.querySelectorAll('.subnav-tab').forEach((b) => b.classList.remove('active'));
   document.getElementById('view-' + viewId)?.classList.add('active');
-  document.querySelector(`.nav-tab[data-view="${viewId}"]`)?.classList.add('active');
+  document.querySelector(`.subnav-tab[data-view="${viewId}"]`)?.classList.add('active');
 
   if (viewId === 'twin') {
     setTimeout(() => {
@@ -24,12 +25,11 @@ function switchView(viewId) {
       window.MineGuardTwin?.resize();
     }, 60);
   }
-  if (viewId === 'dss') {
-    updateSimulation();
-  }
+  if (viewId === 'dss') updateSimulation();
+  if (viewId === 'econ') updateEconomics();
 }
 
-document.querySelectorAll('.nav-tab').forEach((btn) => {
+document.querySelectorAll('.subnav-tab').forEach((btn) => {
   btn.addEventListener('click', () => switchView(btn.dataset.view));
 });
 
@@ -55,6 +55,7 @@ document.querySelectorAll('.preset-btn').forEach((btn) => {
 ['sl-ch4', 'sl-co', 'sl-h2s', 'sl-o2', 'sl-pm10', 'sl-wbgt', 'sl-rate', 'sel-workload', 'sel-vent'].forEach((id) => {
   document.getElementById(id)?.addEventListener('input', updateSimulation);
 });
+document.getElementById('sl-fleet')?.addEventListener('input', updateEconomics);
 
 function getInputs() {
   return {
@@ -82,7 +83,6 @@ function updateSimulation() {
   const wbgtNab = WORKLOAD_NAB[d.workload] || 28.0;
   const kVent = VENT_FACTOR[d.vent] || 1.0;
 
-  // Update slider value readouts
   setValStyle('val-ch4', `${d.ch4.toFixed(1)} % LEL`, d.ch4 >= 20 ? 'danger' : d.ch4 >= 10 ? 'warn' : 'safe');
   setValStyle('val-co', `${d.co.toFixed(0)} ppm`, d.co >= 100 ? 'danger' : d.co >= 25 ? 'warn' : 'safe');
   setValStyle('val-h2s', `${d.h2s.toFixed(1)} ppm`, d.h2s >= 10 ? 'danger' : d.h2s >= 1 ? 'warn' : 'safe');
@@ -91,15 +91,13 @@ function updateSimulation() {
   setValStyle('val-wbgt', `${d.wbgt.toFixed(1)} °C`, d.wbgt > wbgtNab + 2.5 ? 'danger' : d.wbgt > wbgtNab ? 'warn' : 'safe');
   setValStyle('val-rate', `${d.rate.toFixed(1)}× (${d.rate < 0.6 ? 'Stabil' : d.rate < 1.6 ? 'Meningkat' : 'Lonjakan'})`, d.rate >= 1.8 ? 'danger' : d.rate >= 0.9 ? 'warn' : 'safe');
 
-  // Normalized ratios vs NAB (1.0 = 100% NAB)
   const rCh4 = d.ch4 / 10.0;
   const rCo = d.co / 25.0;
-  const rH2s = d.h2s / 5.0; // relative to STEL 5 ppm
-  const rO2 = d.o2 >= 20.9 ? 0 : Math.max(0, (20.9 - d.o2) / 1.4); // 19.5% -> 1.0
+  const rH2s = d.h2s / 5.0;
+  const rO2 = d.o2 >= 20.9 ? 0 : Math.max(0, (20.9 - d.o2) / 1.4);
   const rPm10 = d.pm10 / 3.0;
   const rWbgt = Math.max(0, (d.wbgt - 24.0) / (wbgtNab - 24.0));
 
-  // Composite Hazard Index (0 - 100)
   const weighted = (
     0.24 * Math.min(2.0, rCh4) +
     0.22 * Math.min(2.0, rH2s) +
@@ -116,10 +114,9 @@ function updateSimulation() {
   if (acuteOverride || chi >= 70) level = 'danger';
   else if (chi >= 40 || rCh4 >= 1 || rCo >= 1 || rH2s >= 0.2 || rPm10 >= 1 || d.wbgt > wbgtNab) level = 'warn';
 
-  // Time-to-Threshold (minutes until evacuation threshold)
-  const rateCh4 = 0.22 * d.rate * kVent; // %LEL per min
-  const rateCo  = 1.15 * d.rate * kVent; // ppm per min
-  const rateH2s = 0.16 * d.rate * kVent; // ppm per min
+  const rateCh4 = 0.22 * d.rate * kVent;
+  const rateCo  = 1.15 * d.rate * kVent;
+  const rateH2s = 0.16 * d.rate * kVent;
 
   const tCh4 = d.ch4 >= 20 ? 0 : rateCh4 > 0.001 ? (20 - d.ch4) / rateCh4 : 999;
   const tCo  = d.co >= 100 ? 0 : rateCo > 0.001 ? (100 - d.co) / rateCo : 999;
@@ -127,7 +124,6 @@ function updateSimulation() {
   const minT = Math.min(tCh4, tCo, tH2s);
   const dominantGas = minT === tH2s ? 'H₂S' : minT === tCh4 ? 'CH₄' : 'CO';
 
-  // Regulatory compliance count (6 params)
   let compliant = 0;
   if (d.ch4 < 10) compliant++;
   if (d.co <= 25) compliant++;
@@ -136,72 +132,79 @@ function updateSimulation() {
   if (d.pm10 <= 3.0) compliant++;
   if (d.wbgt <= wbgtNab) compliant++;
 
-  // WBGT work-rest recommendation
   let wbgtCycle = 'Kerja 100% (Aman)';
   if (d.wbgt > wbgtNab + 2.5) wbgtCycle = 'Rotasi 25% Kerja / 75% Istirahat';
   else if (d.wbgt > wbgtNab + 1.2) wbgtCycle = 'Rotasi 50% Kerja / 50% Istirahat';
   else if (d.wbgt > wbgtNab) wbgtCycle = 'Rotasi 75% Kerja / 25% Istirahat';
 
-  // Update Global Pill
+  // Global status pill
   const pill = document.getElementById('globalStatusPill');
-  const pillTxt = document.getElementById('globalStatusText');
   pill.className = 'live-pill' + (level === 'danger' ? ' danger' : level === 'warn' ? ' warn' : '');
-  pillTxt.textContent = `${level === 'danger' ? 'EVAKUASI' : level === 'warn' ? 'WASPADA' : 'AMAN'} • CHI ${chi.toFixed(1)}`;
+  document.getElementById('globalStatusText').textContent = `${level === 'danger' ? 'EVAKUASI' : level === 'warn' ? 'WASPADA' : 'AMAN'} • CHI ${chi.toFixed(1)}`;
 
-  // Update 4 KPI Cards
-  const kpiChiCard = document.getElementById('kpiCardChi');
-  kpiChiCard.className = 'kpi-card' + (level === 'danger' ? ' danger' : level === 'warn' ? ' warn' : '');
+  // 4 KPI Cards
+  document.getElementById('kpiCardChi').className = 'kpi-card' + (level === 'danger' ? ' danger' : level === 'warn' ? ' warn' : '');
   document.getElementById('kpiChiVal').textContent = chi.toFixed(1);
   const kpiChiSub = document.getElementById('kpiChiSub');
   kpiChiSub.className = 'kpi-sub' + (level === 'danger' ? ' danger' : level === 'warn' ? ' warn' : '');
-  kpiChiSub.textContent = level === 'danger'
-    ? 'LEVEL 3 — BAHAYA AKUT (EVAKUASI)'
-    : level === 'warn'
-    ? 'LEVEL 2 — WASPADA (INTERVENSI K3)'
-    : 'LEVEL 1 — AMAN (OPERASI NORMAL)';
+  kpiChiSub.textContent = level === 'danger' ? 'LEVEL 3 — BAHAYA AKUT' : level === 'warn' ? 'LEVEL 2 — WASPADA' : 'LEVEL 1 — AMAN';
 
-  const kpiTttCard = document.getElementById('kpiCardTtt');
-  kpiTttCard.className = 'kpi-card ' + (minT <= 15 ? 'danger' : minT <= 35 ? 'warn' : 'teal');
+  document.getElementById('kpiCardTtt').className = 'kpi-card ' + (minT <= 15 ? 'danger' : minT <= 35 ? 'warn' : 'teal');
   document.getElementById('kpiTttVal').textContent = minT === 0 ? 'TERLAMPAUI' : minT > 60 ? '> 60 mnt' : `${minT.toFixed(1)} mnt`;
   const kpiTttSub = document.getElementById('kpiTttSub');
   kpiTttSub.className = 'kpi-sub' + (minT <= 15 ? ' danger' : minT <= 35 ? ' warn' : '');
-  kpiTttSub.textContent = minT === 0
-    ? `Ambang evakuasi ${dominantGas} telah terlewati!`
-    : minT > 60
-    ? 'Stabil • Tidak menembus batas dalam 1 jam'
-    : `Pemicu utama: ${dominantGas} menuju batas evakuasi`;
+  kpiTttSub.textContent = minT === 0 ? `Batas evakuasi ${dominantGas} terlewati!` : minT > 60 ? 'Stabil • Aman 1 jam ke depan' : `Pemicu: ${dominantGas} ke batas evakuasi`;
 
-  const kpiCompCard = document.getElementById('kpiCardComp');
-  kpiCompCard.className = 'kpi-card' + (compliant <= 3 ? ' danger' : compliant < 6 ? ' warn' : '');
+  document.getElementById('kpiCardComp').className = 'kpi-card' + (compliant <= 3 ? ' danger' : compliant < 6 ? ' warn' : '');
   document.getElementById('kpiCompVal').textContent = `${compliant} / 6`;
   const kpiCompSub = document.getElementById('kpiCompSub');
   kpiCompSub.className = 'kpi-sub' + (compliant <= 3 ? ' danger' : compliant < 6 ? ' warn' : '');
-  kpiCompSub.textContent = compliant === 6
-    ? '100% Memenuhi Kepmen ESDM 1827 & Permenaker 5'
-    : `${6 - compliant} parameter melampaui NAB resmi`;
+  kpiCompSub.textContent = compliant === 6 ? 'Memenuhi Kepmen ESDM 1827 & Permenaker 5' : `${6 - compliant} parameter melampaui NAB`;
 
-  const kpiBeaconCard = document.getElementById('kpiCardBeacon');
-  kpiBeaconCard.className = 'kpi-card' + (level === 'danger' ? ' danger' : level === 'warn' ? ' warn' : '');
+  document.getElementById('kpiCardBeacon').className = 'kpi-card' + (level === 'danger' ? ' danger' : level === 'warn' ? ' warn' : '');
   document.getElementById('kpiBeaconVal').textContent = level === 'danger' ? 'LED MERAH (SOS)' : level === 'warn' ? 'LED KUNING' : 'LED HIJAU';
   const kpiBeaconSub = document.getElementById('kpiBeaconSub');
   kpiBeaconSub.className = 'kpi-sub' + (level === 'danger' ? ' danger' : level === 'warn' ? ' warn' : '');
   kpiBeaconSub.textContent = wbgtCycle;
 
-  // Update Advisor Box
+  // Advisor Box
   const adv = document.getElementById('advisorBox');
   adv.className = 'advisor-box' + (level === 'danger' ? ' danger' : level === 'warn' ? ' warn' : '');
   document.getElementById('advisorTitle').textContent =
-    level === 'danger' ? 'PERINGATAN KRITIS — EVAKUASI SEGERA' :
-    level === 'warn' ? 'STATUS WASPADA — AKTIFKAN MITIGASI K3' :
-    'STATUS AMAN — OPERASI NORMAL';
+    level === 'danger' ? 'PERINGATAN KRITIS — EVAKUASI' :
+    level === 'warn' ? 'STATUS WASPADA — MITIGASI K3' : 'STATUS AMAN — OPERASI NORMAL';
   document.getElementById('advisorText').textContent =
     level === 'danger'
-      ? `Terdeteksi bahaya akut (${dominantGas} / defisiensi O₂). Buzzer 95 dB & LED Merah aktif; sinyal LoRa SOS otomatis terkirim ke Safety Control Room PT Adaro.`
+      ? `Bahaya akut (${dominantGas} / defisiensi O₂). Buzzer 95 dB & LED Merah aktif; sinyal LoRa SOS terkirim ke Safety Control Room.`
       : level === 'warn'
-      ? `Beberapa parameter mendekati/melampaui NAB (${6 - compliant} parameter). Aktifkan ventilasi paksa, terapkan ${wbgtCycle.toLowerCase()}, dan gunakan APD respirator.`
-      : 'Seluruh parameter gas, debu respirabel, dan iklim kerja berada dalam rentang aman sesuai Permenaker 5/2018 & Kepmen ESDM 1827/2018.';
+      ? `${6 - compliant} parameter melampaui NAB. Aktifkan ventilasi paksa, terapkan ${wbgtCycle.toLowerCase()}, dan gunakan respirator.`
+      : 'Seluruh parameter gas, debu respirabel, dan iklim kerja memenuhi Permenaker 5/2018 & Kepmen ESDM 1827/2018.';
 
-  // Update Action Matrix
+  // 3-Node Modular Strip
+  document.getElementById('nodeBoxA').className = 'node-box' + (level === 'danger' ? ' danger' : level === 'warn' ? ' warn' : '');
+  document.getElementById('nodeBoxB').className = 'node-box' + (level === 'danger' ? ' danger' : level === 'warn' ? ' warn' : '');
+  const pA = document.getElementById('nodePillA');
+  const pB = document.getElementById('nodePillB');
+  pA.className = 'node-pill' + (level === 'danger' ? ' danger' : level === 'warn' ? ' warn' : '');
+  pB.className = 'node-pill' + (level === 'danger' ? ' danger' : level === 'warn' ? ' warn' : '');
+  pA.textContent = level === 'danger' ? 'ALARM SOS' : level === 'warn' ? 'WASPADA' : 'ONLINE';
+  pB.textContent = level === 'danger' ? 'EVAKUASI' : level === 'warn' ? 'MONITORING' : 'STANDBY';
+  document.getElementById('nodeAMetric1').textContent = `${d.ch4.toFixed(1)}% / ${d.h2s.toFixed(1)} ppm`;
+  document.getElementById('nodeBMetric1').textContent = `${d.o2.toFixed(1)}% / ${d.pm10.toFixed(1)} mg/m³`;
+  document.getElementById('nodeBMetric2').textContent = `${d.wbgt.toFixed(1)} °C`;
+  document.getElementById('routerStatusText').textContent =
+    level === 'danger' ? 'SOS BROADCAST AKTIF • ERT ALERTED' :
+    level === 'warn' ? 'EARLY WARNING SENT • LATENSI 1.2 DTK' : 'TELEMETRY SYNC • LATENSI 1.4 DTK';
+
+  // Floating 3D HUD Telemetry
+  document.getElementById('hudChi').textContent = `${chi.toFixed(1)} (${level.toUpperCase()})`;
+  document.getElementById('hudCh4').textContent = `${d.ch4.toFixed(1)} % LEL`;
+  document.getElementById('hudH2s').textContent = `${d.h2s.toFixed(1)} ppm`;
+  document.getElementById('hudCo').textContent = `${d.co.toFixed(0)} ppm`;
+  document.getElementById('hudO2').textContent = `${d.o2.toFixed(1)} % vol`;
+  document.getElementById('hudPmWbgt').textContent = `${d.pm10.toFixed(1)} / ${d.wbgt.toFixed(1)}°C`;
+
+  // Action Matrix
   document.getElementById('matrixBadge').textContent =
     level === 'danger' ? 'Prioritas: DARURAT / EVAKUASI' :
     level === 'warn' ? 'Prioritas: MITIGASI PREVENTIF' : 'Prioritas: PEMANTAUAN RUTIN';
@@ -212,8 +215,8 @@ function updateSimulation() {
     eng.push('Aktifkan blower/exhaust fan kapasitas penuh untuk purging gas beracun.');
     adm.push('Evakuasi pekerja ke Muster Point searah lintas angin (crosswind).');
     adm.push('Auto-alert LoRa terkirim ke Safety Control Room & Tim ERT (a-ZAM).');
-    ppe.push('Wajib SCBA (Self-Contained Breathing Apparatus) untuk tim penyelamat.');
-    ppe.push('Dilarang masuk kembali sebelum MineGuard-Node™ mencatat O₂ ≥ 19,5% & gas aman.');
+    ppe.push('Wajib SCBA (Self-Contained Breathing Apparatus) bagi tim penyelamat.');
+    ppe.push('Dilarang masuk kembali hingga MineGuard-Node™ mencatat O₂ ≥ 19,5% & gas aman.');
   } else if (level === 'warn') {
     eng.push(d.pm10 > 3 ? 'Aktifkan water spraying / dust suppression di area crusher & hauling.' : 'Tingkatkan laju sirkulasi udara / exhaust fan di area kerja.');
     eng.push('Lakukan inspeksi sumber kebocoran gas atau ventilasi terbatas.');
@@ -234,23 +237,17 @@ function updateSimulation() {
   document.getElementById('listAdmin').innerHTML = adm.map((x) => `<li>${x}</li>`).join('');
   document.getElementById('listPpe').innerHTML = ppe.map((x) => `<li>${x}</li>`).join('');
 
-  // Sync 3D Twin Beacon
   window.MineGuardTwin?.setHazardLevel(level);
-
-  // Update Charts
   renderCharts(d, { rCh4, rCo, rH2s, rO2, rPm10, rWbgt }, { rateCh4, rateCo, rateH2s });
 }
 
 function renderCharts(d, ratios, rates) {
   if (typeof Chart === 'undefined') return;
 
-  // 1. 60-min Predictive Projection (% of Evacuation Threshold)
   const mins = [0, 10, 20, 30, 40, 50, 60];
   const ch4Proj = mins.map((m) => Math.min(140, ((d.ch4 + rates.rateCh4 * m) / 20.0) * 100));
   const h2sProj = mins.map((m) => Math.min(140, ((d.h2s + rates.rateH2s * m) / 10.0) * 100));
   const coProj  = mins.map((m) => Math.min(140, ((d.co  + rates.rateCo  * m) / 100.0) * 100));
-  const evacLine = mins.map(() => 100);
-  const warnLine = mins.map(() => 50);
 
   if (!trendChart) {
     trendChart = new Chart(document.getElementById('trendChart'), {
@@ -258,20 +255,17 @@ function renderCharts(d, ratios, rates) {
       data: {
         labels: mins.map((m) => `${m} mnt`),
         datasets: [
-          { label: 'CH₄ (% Batas Evakuasi)', data: ch4Proj, borderColor: '#006837', backgroundColor: 'rgba(0,104,55,0.1)', tension: 0.3, borderWidth: 2.5, fill: false },
-          { label: 'H₂S (% Batas Evakuasi)', data: h2sProj, borderColor: '#c92a2a', backgroundColor: 'rgba(201,42,42,0.1)', tension: 0.3, borderWidth: 2.5, fill: false },
-          { label: 'CO (% Batas Evakuasi)',  data: coProj,  borderColor: '#008b99', backgroundColor: 'rgba(0,139,153,0.1)', tension: 0.3, borderWidth: 2.5, fill: false },
-          { label: 'Batas Evakuasi (100%)',  data: evacLine, borderColor: '#d92626', borderDash: [6, 5], borderWidth: 1.6, pointRadius: 0 },
-          { label: 'Batas Waspada (50%)',    data: warnLine, borderColor: '#e08e00', borderDash: [4, 4], borderWidth: 1.4, pointRadius: 0 }
+          { label: 'CH₄ (% Evakuasi)', data: ch4Proj, borderColor: '#006837', tension: 0.3, borderWidth: 2.4, fill: false },
+          { label: 'H₂S (% Evakuasi)', data: h2sProj, borderColor: '#c92a2a', tension: 0.3, borderWidth: 2.4, fill: false },
+          { label: 'CO (% Evakuasi)',  data: coProj,  borderColor: '#007791', tension: 0.3, borderWidth: 2.4, fill: false },
+          { label: 'Batas Evakuasi (100%)', data: mins.map(() => 100), borderColor: '#d92626', borderDash: [6, 5], borderWidth: 1.5, pointRadius: 0 },
+          { label: 'Batas Waspada (50%)',   data: mins.map(() => 50),  borderColor: '#e08e00', borderDash: [4, 4], borderWidth: 1.3, pointRadius: 0 }
         ]
       },
       options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
-        scales: {
-          y: { min: 0, max: 140, title: { display: true, text: '% Batas Evakuasi K3', font: { size: 11, weight: 'bold' } } }
-        }
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 10.5 } } } },
+        scales: { y: { min: 0, max: 140, title: { display: true, text: '% Batas Evakuasi K3', font: { size: 10.5, weight: 'bold' } } } }
       }
     });
   } else {
@@ -281,7 +275,6 @@ function renderCharts(d, ratios, rates) {
     trendChart.update('none');
   }
 
-  // 2. Multi-Hazard % NAB Bar Chart
   const barVals = [
     Math.min(180, ratios.rCh4 * 100),
     Math.min(180, ratios.rCo * 100),
@@ -297,24 +290,12 @@ function renderCharts(d, ratios, rates) {
       type: 'bar',
       data: {
         labels: ['CH₄ (LEL)', 'CO (TWA)', 'H₂S (STEL)', 'Defisit O₂', 'Debu PM₁₀', 'WBGT'],
-        datasets: [{
-          label: '% Terhadap NAB Resmi',
-          data: barVals,
-          backgroundColor: barColors,
-          borderRadius: 7,
-          barThickness: 28
-        }]
+        datasets: [{ label: '% NAB', data: barVals, backgroundColor: barColors, borderRadius: 6, barThickness: 26 }]
       },
       options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: { callbacks: { label: (ctx) => `${ctx.raw.toFixed(1)}% dari NAB` } }
-        },
-        scales: {
-          y: { min: 0, max: 180, title: { display: true, text: '% NAB (100% = Batas Regulasi)', font: { size: 11, weight: 'bold' } } }
-        }
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => `${ctx.raw.toFixed(1)}% dari NAB` } } },
+        scales: { y: { min: 0, max: 180, title: { display: true, text: '% NAB Resmi', font: { size: 10.5, weight: 'bold' } } } }
       }
     });
   } else {
@@ -324,16 +305,51 @@ function renderCharts(d, ratios, rates) {
   }
 }
 
-// Initial boot
+function updateEconomics() {
+  const n = parseInt(document.getElementById('sl-fleet')?.value || '100', 10);
+  const mineguardM = (n * 0.485); // Juta Rp
+  const commM = (n * 12.0);       // Juta Rp
+  const saveM = commM - mineguardM;
+
+  document.getElementById('val-fleet').textContent = `${n} Unit`;
+  document.getElementById('fleetLabel').textContent = `Skala: ${n} Unit Node`;
+  document.getElementById('econSaveVal').textContent = saveM >= 1000 ? `Rp ${(saveM / 1000).toFixed(2)} M` : `Rp ${saveM.toFixed(0)} Jt`;
+
+  if (typeof Chart === 'undefined') return;
+  const ctx = document.getElementById('econChart');
+  if (!ctx) return;
+
+  if (!econChart) {
+    econChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['MineGuard-Node™ (3D-Printed)', 'Multi-Gas Detector Komersial'],
+        datasets: [{
+          label: 'Total Biaya Pengadaan (Juta Rp)',
+          data: [mineguardM, commM],
+          backgroundColor: ['#006837', '#94a89e'],
+          borderRadius: 8,
+          barThickness: 48
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => `Rp ${c.raw.toFixed(1)} Juta` } } },
+        scales: { y: { beginAtZero: true, title: { display: true, text: 'Total CAPEX (Juta Rp)', font: { size: 11, weight: 'bold' } } } }
+      }
+    });
+  } else {
+    econChart.data.datasets[0].data = [mineguardM, commM];
+    econChart.update('none');
+  }
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   updateSimulation();
+  updateEconomics();
   const params = new URLSearchParams(window.location.search);
   const v = params.get('view');
-  if (v && ['home', 'dss', 'twin', 'method', 'team'].includes(v)) {
-    switchView(v);
-  }
+  if (v && ['home', 'dss', 'twin', 'method', 'econ', 'team'].includes(v)) switchView(v);
   const preset = params.get('preset');
-  if (preset && PRESETS[preset]) {
-    document.querySelector(`.preset-btn[data-preset="${preset}"]`)?.click();
-  }
+  if (preset && PRESETS[preset]) document.querySelector(`.preset-btn[data-preset="${preset}"]`)?.click();
 });
