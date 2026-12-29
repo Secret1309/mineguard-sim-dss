@@ -15,10 +15,12 @@ let econChart = null;
 
 function switchView(viewId) {
   document.body.classList.toggle('is-home', viewId === 'home');
+  document.getElementById('navDropdown')?.classList.remove('open');
   document.querySelectorAll('.view-section').forEach((s) => s.classList.remove('active'));
   document.querySelectorAll('.subnav-tab').forEach((b) => b.classList.remove('active'));
   document.getElementById('view-' + viewId)?.classList.add('active');
   document.querySelector(`.subnav-tab[data-view="${viewId}"]`)?.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 
   if (viewId === 'twin') {
     setTimeout(() => {
@@ -347,6 +349,13 @@ function updateEconomics() {
 
 window.addEventListener('DOMContentLoaded', () => {
   document.body.classList.add('is-home');
+  document.getElementById('menuToggleBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    document.getElementById('navDropdown')?.classList.toggle('open');
+  });
+  document.addEventListener('click', () => {
+    document.getElementById('navDropdown')?.classList.remove('open');
+  });
   updateSimulation();
   updateEconomics();
   const params = new URLSearchParams(window.location.search);

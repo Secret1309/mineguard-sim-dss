@@ -29,6 +29,17 @@
         <span class="pulse-dot"></span>
         <span id="globalStatusText">AMAN • CHI 20.1</span>
       </div>
+      <button class="menu-btn" id="menuToggleBtn" aria-label="Menu Navigasi">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+      </button>
+      <div class="nav-dropdown" id="navDropdown">
+        <button onclick="switchView('home')">Beranda</button>
+        <button onclick="switchView('dss')">Command Center IoT</button>
+        <button onclick="switchView('twin')">Visualisasi Digital Twin 3D</button>
+        <button onclick="switchView('method')">Model Prediktif &amp; NAB K3</button>
+        <button onclick="switchView('econ')">Tekno-Ekonomi &amp; ROI K3</button>
+        <button onclick="switchView('team')">Profil Tim Pengembang</button>
+      </div>
     </div>
   </header>
 
@@ -78,6 +89,85 @@
         </div>
       </div>
     </section>
+
+    <!-- SECTION 2: 4 EXECUTIVE KPI CARDS (Exact BioTrap-SIM Style) -->
+    <section class="home-band" style="padding-bottom:16px;">
+      <div class="home-kpi-grid">
+        <div class="home-kpi-card">
+          <div class="home-kpi-title">Parameter Multi-Hazard</div>
+          <div class="home-kpi-val emerald">6 Sensor K3</div>
+          <div class="home-kpi-sub">CH₄, CO, H₂S, O₂, PM₁₀ &amp; WBGT • Akuisisi Real-Time Kontinu</div>
+        </div>
+        <div class="home-kpi-card">
+          <div class="home-kpi-title">Latensi Peringatan Dini</div>
+          <div class="home-kpi-val teal">&lt; 2,0 Detik</div>
+          <div class="home-kpi-sub">Transmisi LoRa 915 MHz (2–5 km Open-Pit tanpa sinyal seluler)</div>
+        </div>
+        <div class="home-kpi-card">
+          <div class="home-kpi-title">Efisiensi CAPEX (3D Print)</div>
+          <div class="home-kpi-val emerald">Hemat 96%</div>
+          <div class="home-kpi-sub">BOM Rp 485 rb/unit vs Detektor Multi-Gas Komersial Rp 12 jt</div>
+        </div>
+        <div class="home-kpi-card">
+          <div class="home-kpi-title">Kepatuhan Regulasi K3</div>
+          <div class="home-kpi-val">100% NAB</div>
+          <div class="home-kpi-sub">Kepmen ESDM No. 1827/2018, Permenaker 5/2018 &amp; NIOSH/OSHA</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ARSITEKTUR HARDWARE & DIGITAL TWIN -->
+    <section class="home-band" style="padding-top:24px;padding-bottom:24px;">
+      <div class="home-section-head">
+        <div class="home-section-eyebrow">Arsitektur Hardware, Sensor 3D-Printed &amp; Digital Twin</div>
+        <h2 class="home-section-title">Ekosistem Keselamatan 3-in-1 MineGuard-Node™ &amp; MineGuard-SIM™</h2>
+      </div>
+      <div class="home-arch-grid">
+        <div class="home-arch-card" onclick="switchView('twin')">
+          <img src="screenshots/03_Digital_Twin_3D_Node.png" alt="Arsitektur 3D MineGuard-Node" class="home-arch-img" />
+          <div class="home-arch-body">
+            <div class="home-arch-tag">Arsitektur Produk Integratif</div>
+            <h3>Casing 3D-Printed 85×55×28 mm + LoRa + LED Beacon 360°</h3>
+            <p>Desain modular PETG/ABS dengan <em>labyrinth air-intake</em> anti-debu/cipratan, baterai Li-Po 14 jam, tombol darurat SOS, serta visualisasi <em>exploded view</em> 3D interaktif.</p>
+          </div>
+        </div>
+        <div class="home-arch-card" onclick="switchView('dss')">
+          <img src="screenshots/02_Command_Center_IoT_DSS.png" alt="Command Center IoT MineGuard-SIM" class="home-arch-img" />
+          <div class="home-arch-body">
+            <div class="home-arch-tag">Command Center &amp; Prediksi K3</div>
+            <h3>Simulasi Composite Hazard Index &amp; Time-to-Threshold</h3>
+            <p>Pemantauan langsung 4 zona tambang (Pit, Crusher, Confined Space, Workshop) lengkap dengan kurva proyeksi 60 menit dan matriks keputusan HIRADC &amp; a-ZAM otomatis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 3-STAGE PROCESS CARDS (TAHAP 01 - 03) -->
+    <section class="home-band" style="padding-top:16px;">
+      <div class="home-stage-grid">
+        <div class="home-stage-card">
+          <span class="stage-pill">TAHAP 01</span>
+          <h3>Akuisisi Multi-Hazard (3D-Printed Node)</h3>
+          <p>Perangkat <strong>MineGuard-Node™</strong> hasil 3D printing (PETG/ABS IP54) memantau konsentrasi CH₄, CO, H₂S, O₂, PM₁₀, dan WBGT langsung di zona pernapasan pekerja serta mengirim telemetri melalui LoRa 915 MHz.</p>
+        </div>
+        <div class="home-stage-card">
+          <span class="stage-pill">TAHAP 02</span>
+          <h3>Komputasi Prediktif CHI &amp; Time-to-Threshold</h3>
+          <p>Algoritma <strong>MineGuard-SIM™</strong> menormalisasi data sensor terhadap NAB Kepmen ESDM 1827/2018 &amp; Permenaker 5/2018, lalu memproyeksikan waktu tersisa (<em>t<sub>crit</sub></em>) sebelum atmosfer mencapai batas evakuasi.</p>
+        </div>
+        <div class="home-stage-card">
+          <span class="stage-pill">TAHAP 03</span>
+          <h3>Keputusan K3 Otomatis &amp; Eskalasi a-ZAM</h3>
+          <p>Menghasilkan rekomendasi ventilasi, rotasi kerja-istirahat WBGT, penentuan APD respirator (N95/ABEK/SCBA), hingga aktivasi alarm LED Merah 360° &amp; notifikasi ERT ke <em>Safety Control Room</em> PT Adaro.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER (Exact BioTrap-SIM Style) -->
+    <footer class="site-footer">
+      <div class="ft-title">TIM PENGEMBANG MINEGUARD-SIM™ — Institut Teknologi Bandung</div>
+      <div class="ft-sub">© 2027 MineGuard-SIM™ Decision Support System • LKTI Bulan K3 2027 PT Adaro Indonesia (Adaro Zero Accident Mindset / a-ZAM).</div>
+    </footer>
   </main>
 
   <!-- VIEW 2: COMMAND CENTER IOT & DSS -->
