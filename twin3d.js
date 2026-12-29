@@ -1,4 +1,4 @@
-// MineGuard-Node™ Interactive 3D Digital Twin (Three.js + Canvas fallback)
+// MineGuard-Node Interactive 3D Digital Twin (Three.js + Canvas fallback)
 (function () {
   let scene, camera, renderer, rootGroup;
   let parts = {};

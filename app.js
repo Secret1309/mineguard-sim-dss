@@ -1,4 +1,4 @@
-// MineGuard-SIM™ Predictive K3 Decision Support System
+// MineGuard-SIM Predictive K3 Decision Support System
 const PRESETS = {
   pit:      { ch4: 2.0,  co: 9,   h2s: 0.2,  o2: 20.9, pm10: 2.4, wbgt: 27.6, rate: 0.2, workload: 'moderate', vent: 'active' },
   crusher:  { ch4: 9.5,  co: 28,  h2s: 1.2,  o2: 20.4, pm10: 5.2, wbgt: 29.1, rate: 0.9, workload: 'moderate', vent: 'limited' },
@@ -219,14 +219,14 @@ function updateSimulation() {
     adm.push('Evakuasi pekerja ke Muster Point searah lintas angin (crosswind).');
     adm.push('Auto-alert LoRa terkirim ke Safety Control Room & Tim ERT (a-ZAM).');
     ppe.push('Wajib SCBA (Self-Contained Breathing Apparatus) bagi tim penyelamat.');
-    ppe.push('Dilarang masuk kembali hingga MineGuard-Node™ mencatat O₂ ≥ 19,5% & gas aman.');
+    ppe.push('Dilarang masuk kembali hingga MineGuard-Node mencatat O₂ ≥ 19,5% & gas aman.');
   } else if (level === 'warn') {
     eng.push(d.pm10 > 3 ? 'Aktifkan water spraying / dust suppression di area crusher & hauling.' : 'Tingkatkan laju sirkulasi udara / exhaust fan di area kerja.');
     eng.push('Lakukan inspeksi sumber kebocoran gas atau ventilasi terbatas.');
     adm.push(`Terapkan ${wbgtCycle} sesuai tabel WBGT Permenaker 5/2018.`);
     adm.push('Batasi durasi paparan ≤ 15 menit (STEL) dan perketat Permit-to-Work.');
     ppe.push(d.h2s >= 1 || d.co >= 25 ? 'Gunakan respirator half-face cartridge multi-gas (ABEK).' : 'Wajib masker respirator N95/P100 untuk debu respirabel.');
-    ppe.push('Pastikan MineGuard-Node™ terpasang di zona pernapasan (kerah/rompi).');
+    ppe.push('Pastikan MineGuard-Node terpasang di zona pernapasan (kerah/rompi).');
   } else {
     eng.push('Pertahankan ventilasi alami/mekanis dan kalibrasi rutin sensor berkala.');
     eng.push('Logging otomatis data telemetry LoRa setiap 30 detik ke server K3.');
@@ -326,7 +326,7 @@ function updateEconomics() {
     econChart = new Chart(ctx, {
       type: 'bar',
       data: {
-        labels: ['MineGuard-Node™ (3D-Printed)', 'Multi-Gas Detector Komersial'],
+        labels: ['MineGuard-Node (3D-Printed)', 'Multi-Gas Detector Komersial'],
         datasets: [{
           label: 'Total Biaya Pengadaan (Juta Rp)',
           data: [mineguardM, commM],
