@@ -42,65 +42,28 @@
     <button class="subnav-tab" data-view="team">Profil Tim Pengembang</button>
   </nav>
 
-  <!-- VIEW 1: BERANDA (BioTrap-SIM Sweeping Ribbon Hero) -->
+  <!-- VIEW 1: BERANDA (Exact BioTrap-SIM Full-Bleed Sweeping Ribbon Hero) -->
   <main id="view-home" class="view-section active">
-    <section class="hero-shell">
-      <div class="hero-art-col">
-        <!-- Sweeping BioTrap-SIM Style Geometric Ribbons -->
-        <svg class="hero-art-svg" viewBox="0 0 600 540" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="rib1" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#8cc63f" stop-opacity="0.85" />
-              <stop offset="100%" stop-color="#00a86b" stop-opacity="0.15" />
-            </linearGradient>
-            <linearGradient id="rib2" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0%" stop-color="#00b4d8" stop-opacity="0.7" />
-              <stop offset="100%" stop-color="#0e7c47" stop-opacity="0.1" />
-            </linearGradient>
-          </defs>
-          <path d="M-40,120 C140,40 240,220 420,140 C510,100 560,40 640,70" fill="none" stroke="url(#rib1)" stroke-width="26" stroke-linecap="round" />
-          <path d="M-30,470 C110,270 280,260 470,310 C540,330 590,300 640,250" fill="none" stroke="url(#rib2)" stroke-width="34" stroke-linecap="round" />
-          <circle cx="480" cy="110" r="140" fill="rgba(140,198,63,0.09)" />
-          <circle cx="110" cy="430" r="160" fill="rgba(0,180,216,0.09)" />
-        </svg>
+    <section class="biotrap-hero">
+      <div class="biotrap-hero-fade"></div>
 
-        <div class="hero-art-content">
-          <div class="hero-art-badge">DIGITALIZATION FOR A SAFER FUTURE • a-ZAM</div>
-          <h2 style="font-size:24px;font-weight:800;margin-top:18px;line-height:1.25;">
-            Smart Multi-Hazard Safety Node (3D-Printed) &amp; Predictive K3 Control
-          </h2>
-          <p style="font-size:13.5px;color:#cce6da;margin-top:10px;max-width:460px;">
-            Mengubah pengawasan K3 pertambangan dari <strong>reaktif</strong> menjadi <strong>prediktif</strong> melalui akuisisi sensor LoRa jarak jauh, komputasi <em>Composite Hazard Index</em>, dan peringatan dini <em>Time-to-Threshold</em> sebelum kecelakaan terjadi.
-          </p>
-        </div>
+      <!-- Exact BioTrap-SIM Sweeping Green & Blue Curved Ribbons -->
+      <svg class="biotrap-ribbons" viewBox="0 0 1440 820" preserveAspectRatio="none">
+        <!-- Upper sweeping emerald-green ribbon -->
+        <path d="M -60,80 C 120,75 260,120 390,210" fill="none" stroke="#1b7a5e" stroke-width="52" stroke-linecap="round" />
+        <!-- Lower sweeping ocean-blue curved ribbon -->
+        <path d="M -30,850 C 40,560 220,380 510,415" fill="none" stroke="#136fb7" stroke-width="64" stroke-linecap="round" />
+        <!-- Subtle bottom-right green curve accent -->
+        <path d="M 1460,670 C 1410,720 1395,775 1410,840" fill="none" stroke="#4f8f5a" stroke-width="34" stroke-linecap="round" />
+      </svg>
 
-        <div class="hero-mini-cards">
-          <div class="hero-mini-card">
-            <div class="val">6 Parameter</div>
-            <div class="lbl">CH₄, CO, H₂S, O₂, PM₁₀ &amp; WBGT Real-Time</div>
-          </div>
-          <div class="hero-mini-card">
-            <div class="val">LoRa 915 MHz</div>
-            <div class="lbl">Jangkauan 2–5 km Open-Pit tanpa Seluler</div>
-          </div>
-          <div class="hero-mini-card">
-            <div class="val">85×55×28 mm</div>
-            <div class="lbl">Casing 3D-Printed PETG/ABS Modular IP54</div>
-          </div>
-          <div class="hero-mini-card">
-            <div class="val">Hemat 96%</div>
-            <div class="lbl">BOM ±Rp 485 rb vs Detektor Rp 12 jt</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-copy-col">
+      <div class="biotrap-hero-content">
         <div class="hero-eyebrow">BULAN K3 2027 | PT ADARO INDONESIA (a-ZAM)</div>
         <h1 class="hero-title">
-          MineGuard-Node™ &amp; <span>MineGuard-SIM™</span> <span class="accent">Decision Support System</span>
+          MineGuard-Node™ &amp; <span>MineGuard-SIM™</span><br />Decision Support System
         </h1>
         <p class="hero-desc">
-          Platform rekayasa keselamatan kerja berbasis <strong>Smart Technology for Safety</strong> yang memadukan perangkat <em>wearable/portable</em> hasil <strong>3D Printing</strong> dengan sistem pendukung keputusan prediktif mengacu pada <strong>Kepmen ESDM No. 1827 K/30/MEM/2018</strong>, <strong>Permenaker No. 5/2018</strong>, dan <strong>NIOSH/OSHA</strong>.
+          Platform simulasi rekayasa keselamatan kerja prediktif berbasis <strong>Smart Technology for Safety</strong> dan <strong>Composite Hazard Index (CHI)</strong> untuk memantau gas berbahaya (CH₄, CO, H₂S, O₂), debu respirabel PM₁₀, serta iklim kerja <span class="hl-green">WBGT</span> melalui perangkat 3D-Printed <span class="hl-green">MineGuard-Node™</span> menuju <em>Adaro Zero Accident Mindset (a-ZAM)</em>.
         </p>
 
         <div class="hero-cta-row">
@@ -109,9 +72,9 @@
         </div>
 
         <div class="hero-quick-links">
-          <div class="quick-pill" onclick="switchView('method')">Metodologi &amp; NAB</div>
+          <div class="quick-pill" onclick="switchView('method')">Metodologi</div>
           <div class="quick-pill" onclick="switchView('twin')">Digital Twin 3D</div>
-          <div class="quick-pill" onclick="switchView('team')">Profil Pengembang</div>
+          <div class="quick-pill" onclick="switchView('team')">Pengembang</div>
         </div>
       </div>
     </section>

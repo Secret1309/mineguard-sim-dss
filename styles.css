@@ -166,183 +166,163 @@ body {
 }
 .view-section.active { display: block; }
 
-/* HERO / BERANDA (Exact BioTrap-SIM Sweeping Ribbon Style) */
-.hero-shell {
-  background: #ffffff;
-  border: 1px solid var(--border-soft);
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-  display: grid;
-  grid-template-columns: 1.05fr 1.15fr;
-  min-height: 540px;
-  position: relative;
+/* HERO / BERANDA (Exact BioTrap-SIM Full-Bleed Ribbon Style) */
+#view-home.view-section {
+  max-width: 100%;
+  padding: 0;
 }
 
-.hero-art-col {
+.biotrap-hero {
   position: relative;
-  background: linear-gradient(155deg, #07291c 0%, #0d4a34 48%, #0a586b 100%);
-  padding: 36px;
+  width: 100%;
+  min-height: calc(100vh - 66px);
+  background-color: #ffffff;
+  background-image: url('assets/hero_mining_bg.svg');
+  background-size: cover;
+  background-position: left center;
+  background-repeat: no-repeat;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: flex-end;
   overflow: hidden;
-  color: #fff;
 }
 
-.hero-art-svg {
+.biotrap-hero-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.22) 32%,
+    rgba(255, 255, 255, 0.88) 52%,
+    rgba(255, 255, 255, 0.98) 64%,
+    #ffffff 74%
+  );
+  z-index: 1;
+}
+
+.biotrap-ribbons {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  z-index: 2;
   pointer-events: none;
 }
 
-.hero-art-content {
+.biotrap-hero-content {
   position: relative;
-  z-index: 2;
-}
-
-.hero-art-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-}
-
-.hero-mini-cards {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.hero-mini-card {
-  background: rgba(8, 28, 22, 0.68);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(140, 198, 63, 0.35);
-  border-radius: 14px;
-  padding: 14px 16px;
-}
-
-.hero-mini-card .val {
-  font-size: 20px;
-  font-weight: 800;
-  color: #a4eb52;
-}
-
-.hero-mini-card .lbl {
-  font-size: 11.5px;
-  color: #d6ede2;
-  margin-top: 2px;
-}
-
-.hero-copy-col {
-  padding: 48px 52px;
+  z-index: 3;
+  width: 52%;
+  max-width: 680px;
+  padding: 48px 56px 56px 24px;
+  margin-right: 4%;
+  text-align: center;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  background: linear-gradient(180deg, #ffffff 0%, #f6fbf8 100%);
-  position: relative;
+  align-items: center;
 }
 
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
-  width: fit-content;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.6px;
-  color: var(--adaro-green);
-  background: #e6f5ec;
-  border: 1px solid #c0e2ce;
-  padding: 5px 14px;
+  letter-spacing: 0.7px;
+  color: #117a4d;
+  background: #eaf6f0;
+  border: 1px solid #cce7d9;
+  padding: 6px 16px;
   border-radius: 999px;
   margin-bottom: 18px;
 }
 
 .hero-title {
-  font-size: 40px;
-  line-height: 1.14;
+  font-size: 46px;
+  line-height: 1.15;
   font-weight: 850;
-  color: #0b261b;
-  letter-spacing: -0.9px;
-  margin-bottom: 16px;
+  color: #102436;
+  letter-spacing: -1px;
+  margin-bottom: 18px;
 }
 
-.hero-title span { color: var(--adaro-green); }
-.hero-title .accent { color: var(--adaro-teal); }
+.hero-title span { color: #127c53; }
 
 .hero-desc {
-  font-size: 15px;
-  color: var(--text-muted);
-  margin-bottom: 26px;
+  font-size: 15.5px;
+  color: #465a69;
+  margin-bottom: 28px;
   line-height: 1.65;
+  max-width: 540px;
 }
+
+.hero-desc strong { color: #102436; }
+.hero-desc .hl-green { color: #127c53; font-weight: 700; }
 
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  justify-content: center;
+  gap: 14px;
   margin-bottom: 22px;
+  width: 100%;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--adaro-green), var(--adaro-emerald));
+  background: #12784e;
   color: #fff;
-  border: none;
-  padding: 13px 24px;
-  border-radius: 10px;
+  border: 1.5px solid #12784e;
+  padding: 13px 28px;
+  border-radius: 9px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(0, 104, 55, 0.24);
-  transition: transform 0.15s ease;
+  box-shadow: 0 6px 18px rgba(18, 120, 78, 0.24);
+  transition: all 0.16s ease;
+  min-width: 210px;
 }
-.btn-primary:hover { transform: translateY(-1px); }
+.btn-primary:hover { background: #0e6340; transform: translateY(-1px); }
 
 .btn-outline {
-  background: #fff;
-  color: var(--adaro-dark);
-  border: 1.5px solid #bfd8ca;
-  padding: 13px 22px;
-  border-radius: 10px;
+  background: #ffffff;
+  color: #12784e;
+  border: 1.5px solid #12784e;
+  padding: 13px 28px;
+  border-radius: 9px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
+  transition: all 0.16s ease;
+  min-width: 210px;
 }
-.btn-outline:hover { background: #eff8f3; border-color: var(--adaro-green); }
+.btn-outline:hover { background: #eef8f3; transform: translateY(-1px); }
 
 .hero-quick-links {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border-soft);
+  grid-template-columns: repeat(3, minmax(120px, 145px));
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
 }
 
 .quick-pill {
-  background: #ffffff;
-  border: 1px solid var(--border-soft);
-  border-radius: 10px;
-  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #dce6e1;
+  border-radius: 9px;
+  padding: 10px 14px;
   text-align: center;
   font-size: 12.5px;
-  font-weight: 700;
-  color: var(--adaro-dark);
+  font-weight: 600;
+  color: #364b59;
   cursor: pointer;
+  box-shadow: 0 2px 6px rgba(16, 36, 54, 0.04);
   transition: all 0.15s ease;
 }
-.quick-pill:hover { border-color: var(--adaro-green); color: var(--adaro-green); background: #f3faf6; }
+.quick-pill:hover { border-color: #12784e; color: #12784e; background: #f3faf6; }
+
+body.is-home .subnav {
+  display: none;
+}
 
 /* COMMAND CENTER LAYOUT (Exact BioTrap-SIM Proportions) */
 .dss-layout {
