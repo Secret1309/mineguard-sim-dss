@@ -714,12 +714,13 @@ input[type="range"] { width: 100%; accent-color: var(--adaro-green); cursor: poi
 .matrix-list li { font-size: 12px; color: var(--text-main); padding-left: 13px; position: relative; }
 .matrix-list li::before { content: '▸'; position: absolute; left: 0; color: var(--adaro-green); font-weight: 700; }
 
-/* DIGITAL TWIN 3D (BioTrap-SIM Dark Navy + Floating Glass HUDs) */
+/* DIGITAL TWIN 3D (Clean Bright Studio White/Gray Viewport + Frosted HUDs) */
 .twin-stage {
-  background: linear-gradient(155deg, #071320 0%, #0d2233 55%, #0a2a26 100%);
+  background: #ffffff;
+  border: 1px solid #d5e3dc;
   border-radius: 18px;
   padding: 18px;
-  color: #fff;
+  color: #10251c;
   box-shadow: var(--shadow-md);
   position: relative;
 }
@@ -731,24 +732,25 @@ input[type="range"] { width: 100%; accent-color: var(--adaro-green); cursor: poi
 
 .twin-btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
 .twin-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #e6f4ee;
+  background: #f3f7f5;
+  border: 1px solid #cbd9d2;
+  color: #1e352b;
   padding: 6px 12px;
   border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }
-.twin-btn:hover { background: rgba(140, 198, 63, 0.25); }
-.twin-btn.active { background: var(--adaro-lime); color: #0a2415; border-color: var(--adaro-lime); font-weight: 800; }
+.twin-btn:hover { background: #e6f4ec; border-color: var(--adaro-green); }
+.twin-btn.active { background: var(--adaro-green); color: #ffffff; border-color: var(--adaro-green); font-weight: 800; }
 
 .twin-canvas-container {
   position: relative;
   height: 540px;
   border-radius: 14px;
   overflow: hidden;
-  background: radial-gradient(circle at center, #143647 0%, #08121d 100%);
+  border: 1px solid #dde6e1;
+  background: radial-gradient(circle at center, #ffffff 0%, #edf2f7 68%, #e2e8f0 100%);
 }
 
 #twinCanvasWrap { width: 100%; height: 100%; }
@@ -757,28 +759,30 @@ input[type="range"] { width: 100%; accent-color: var(--adaro-green); cursor: poi
   position: absolute;
   top: 16px;
   width: 265px;
-  background: rgba(8, 22, 34, 0.78);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(140, 198, 63, 0.3);
+  border: 1px solid #cfe0d7;
   border-radius: 12px;
   padding: 14px;
   font-size: 11.8px;
-  color: #d9eee4;
+  color: #334155;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
   z-index: 5;
 }
 .twin-hud-left { left: 16px; }
 .twin-hud-right { right: 16px; }
 .twin-hud-title {
   font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
-  color: #a4eb52; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.12); padding-bottom: 5px;
+  color: #006837; margin-bottom: 8px; border-bottom: 1px solid #dde7e2; padding-bottom: 5px;
 }
 .hud-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
-.hud-row strong { color: #fff; }
+.hud-row strong { color: #0f172a; }
 
 .twin-hint {
   position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
-  font-size: 11.5px; color: rgba(255,255,255,0.78);
-  background: rgba(0,0,0,0.45); padding: 5px 14px; border-radius: 999px;
+  font-size: 11.5px; color: #334155;
+  background: rgba(255, 255, 255, 0.88); border: 1px solid #d5e2db;
+  padding: 5px 14px; border-radius: 999px;
   pointer-events: none; white-space: nowrap;
 }
 

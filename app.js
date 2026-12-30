@@ -150,7 +150,7 @@ function updateSimulation() {
   document.getElementById('kpiChiVal').textContent = chi.toFixed(1);
   const kpiChiSub = document.getElementById('kpiChiSub');
   kpiChiSub.className = 'kpi-sub' + (level === 'danger' ? ' danger' : level === 'warn' ? ' warn' : '');
-  kpiChiSub.textContent = level === 'danger' ? 'LEVEL 3 — BAHAYA AKUT' : level === 'warn' ? 'LEVEL 2 — WASPADA' : 'LEVEL 1 — AMAN';
+  kpiChiSub.textContent = level === 'danger' ? 'LEVEL 3: BAHAYA AKUT' : level === 'warn' ? 'LEVEL 2: WASPADA' : 'LEVEL 1: AMAN';
 
   document.getElementById('kpiCardTtt').className = 'kpi-card ' + (minT <= 15 ? 'danger' : minT <= 35 ? 'warn' : 'teal');
   document.getElementById('kpiTttVal').textContent = minT === 0 ? 'TERLAMPAUI' : minT > 60 ? '> 60 mnt' : `${minT.toFixed(1)} mnt`;
@@ -174,8 +174,8 @@ function updateSimulation() {
   const adv = document.getElementById('advisorBox');
   adv.className = 'advisor-box' + (level === 'danger' ? ' danger' : level === 'warn' ? ' warn' : '');
   document.getElementById('advisorTitle').textContent =
-    level === 'danger' ? 'PERINGATAN KRITIS — EVAKUASI' :
-    level === 'warn' ? 'STATUS WASPADA — MITIGASI K3' : 'STATUS AMAN — OPERASI NORMAL';
+    level === 'danger' ? 'PERINGATAN KRITIS: EVAKUASI' :
+    level === 'warn' ? 'STATUS WASPADA: MITIGASI K3' : 'STATUS AMAN: OPERASI NORMAL';
   document.getElementById('advisorText').textContent =
     level === 'danger'
       ? `Bahaya akut (${dominantGas} / defisiensi O₂). Buzzer 95 dB & LED Merah aktif; sinyal LoRa SOS terkirim ke Safety Control Room.`
